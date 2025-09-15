@@ -1,0 +1,64 @@
+cmake:
+  application:
+    configuration-dir: '/home/ahmad/Projects/nordic/blinky'
+    source-dir: '/home/ahmad/Projects/nordic/blinky'
+  board:
+    name: 'nrf52840dk'
+    path:
+     - '/home/ahmad/zephyrproject/zephyr/boards/nordic/nrf52840dk'
+    qualifiers: 'nrf52840'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/ahmad/zephyrproject/zephyr/dts/bindings'
+    files:
+     - '/home/ahmad/zephyrproject/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts'
+     - '/home/ahmad/Projects/nordic/blinky/boards/nrf52840dk_nrf52840.overlay'
+    include-dirs:
+     - '/home/ahmad/zephyrproject/modules/hal/ambiq/dts'
+     - '/home/ahmad/zephyrproject/modules/hal/atmel/include'
+     - '/home/ahmad/zephyrproject/modules/hal/bouffalolab/include'
+     - '/home/ahmad/zephyrproject/modules/hal/bouffalolab/include/zephyr'
+     - '/home/ahmad/zephyrproject/modules/hal/gigadevice/include'
+     - '/home/ahmad/zephyrproject/modules/hal/microchip/include'
+     - '/home/ahmad/zephyrproject/modules/hal/microchip/dts'
+     - '/home/ahmad/zephyrproject/modules/hal/nuvoton/dts'
+     - '/home/ahmad/zephyrproject/modules/hal/nxp/dts'
+     - '/home/ahmad/zephyrproject/modules/hal/stm32/dts'
+     - '/home/ahmad/zephyrproject/modules/hal/ti/dts'
+     - '/home/ahmad/zephyrproject/zephyr/include'
+     - '/home/ahmad/zephyrproject/zephyr/include/zephyr'
+     - '/home/ahmad/zephyrproject/zephyr/dts/common'
+     - '/home/ahmad/zephyrproject/zephyr/dts/vendor'
+     - '/home/ahmad/zephyrproject/zephyr/dts/rx'
+     - '/home/ahmad/zephyrproject/zephyr/dts/x86'
+     - '/home/ahmad/zephyrproject/zephyr/dts/xtensa'
+     - '/home/ahmad/zephyrproject/zephyr/dts/sparc'
+     - '/home/ahmad/zephyrproject/zephyr/dts/riscv'
+     - '/home/ahmad/zephyrproject/zephyr/dts/posix'
+     - '/home/ahmad/zephyrproject/zephyr/dts/arm64'
+     - '/home/ahmad/zephyrproject/zephyr/dts/arm'
+     - '/home/ahmad/zephyrproject/zephyr/dts/arc'
+     - '/home/ahmad/zephyrproject/zephyr/dts'
+    user-files:
+     - '/home/ahmad/Projects/nordic/blinky/boards/nrf52840dk_nrf52840.overlay'
+  kconfig:
+    files:
+     - '/home/ahmad/zephyrproject/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840_defconfig'
+     - '/home/ahmad/Projects/nordic/blinky/prj.conf'
+    user-files:
+     - '/home/ahmad/Projects/nordic/blinky/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/ahmad/zephyr-sdk-0.17.4'
+  vendor-specific:
+    nordic:
+      svdfile: '/home/ahmad/zephyrproject/modules/hal/nordic/nrfx/mdk/nrf52840.svd'
+  zephyr:
+    version: '4.2.99'
+    zephyr-base: '/home/ahmad/zephyrproject/zephyr'
+version: '0.1.0'
+west:
+  command: '/home/ahmad/zephyrproject/.venv/bin/west build -b nrf52840dk/nrf52840 --pristine'
+  topdir: '/home/ahmad/zephyrproject'
+  version: '1.4.0'

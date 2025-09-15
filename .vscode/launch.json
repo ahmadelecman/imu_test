@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug nRF52840 DK",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "jlink",
+      "device": "nRF52840_xxAA",
+      "interface": "swd",
+      "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+      "gdbPath": "/home/ahmad/zephyr-sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+      "serverpath": "/home/ahmad/JLink/JLink_Linux_V868_x86_64/JLinkGDBServer",
+      "preLaunchTask": "west-build",
+      "showDevDebugOutput": "raw",
+      "postLaunchCommands": [
+        "break main",
+        "continue"
+      ]
+    }
+  ]
+}

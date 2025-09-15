@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "west-build",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "source ~/zephyrproject/.venv/bin/activate && source ~/zephyrproject/zephyr/zephyr-env.sh && west build -b nrf52840dk/nrf52840"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "west-flash",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "source ~/zephyrproject/.venv/bin/activate && source ~/zephyrproject/zephyr/zephyr-env.sh && west flash --runner jlink"
+      ],
+      "group": "build"
+    },
+    {
+      "label": "west-build-clean",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "source ~/zephyrproject/.venv/bin/activate && source ~/zephyrproject/zephyr/zephyr-env.sh && west build -b nrf52840dk/nrf52840 --pristine"
+      ],
+      "group": "build"
+    },
+    {
+      "label": "west-erase",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": [
+        "-c",
+        "echo -e \"erase\\nexit\" > /tmp/erase.jlink && /home/ahmad/JLink/JLink_Linux_V868_x86_64/JLinkExe -device nRF52840_xxAA -if SWD -speed 4000 -CommanderScript /tmp/erase.jlink && rm /tmp/erase.jlink"
+      ],
+      "group": "build"
+    }
+  ]
+}
+

@@ -1,0 +1,26 @@
+&i2c0 {
+    status = "okay";
+
+    icm45686: icm45686@68 {
+        compatible = "invensense,icm45686";
+        reg = <0x68>;
+        status = "okay";
+
+        // Optional properties from the YAML binding:
+        accel-pwr-mode = <3>;   // LN mode
+        accel-odr = <9>;        // 100 Hz
+        accel-fs = <2>;         // ±8g
+        accel-lpf = <0>;        // LPF off
+
+        gyro-pwr-mode = <3>;    // LN mode
+        gyro-odr = <9>;         // 100 Hz
+        gyro-fs = <2>;          // ±1000 dps
+        gyro-lpf = <0>;         // LPF off
+    };
+};
+
+/ {
+    aliases {
+        imu = &icm45686;
+    };
+};
